@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hero-baskets",
+    "title": "Грандиозные корзины роз",
+    "subtitle": "Стоимость всех четырёх корзин на фото суммарно",
+    "price": 63820,
+    "section": "hero",
+    "image": "/images/bouquets/hero-baskets.jpg",
+    "accentColor": "#c9463d",
+    "composition": "Четыре авторские корзины из свежих роз (белые, нежно-розовые, фуксия, рубиновые) с фирменными лентами MATANET FLOWER",
+    "size": "Макси-коллекция · 4 корзины"
+  },
+  {
+    "id": "bouquet-01",
+    "title": "Солнечный микс",
+    "subtitle": "Тёплый букет с подсолнухом",
+    "price": 3850,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-01.jpg",
+    "accentColor": "#d9a973",
+    "composition": "Подсолнух, жёлтые и кремовые розы, хризантемы, ромашки, альстромерия в персиковой упаковке",
+    "size": "Средний авторский"
+  },
+  {
+    "id": "bouquet-02",
+    "title": "Розовый шёлк",
+    "subtitle": "Яркие розы и хризантемы",
+    "price": 4490,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-02.jpg",
+    "accentColor": "#d78ea8",
+    "composition": "Малиновые розы, пудровые хризантемы, белая альстромерия, зелёная сантини с лентой M|F",
+    "size": "Пышный авторский"
+  },
+  {
+    "id": "bouquet-03",
+    "title": "Жемчужное облако",
+    "subtitle": "Бело-кремовый с жемчугом",
+    "price": 8460,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-03.jpg",
+    "accentColor": "#c8bda8",
+    "composition": "Кремовые розы, белая гортензия, хризантемы, брассика, сантини и декоративные нити жемчуга",
+    "size": "Премиум-объём"
+  },
+  {
+    "id": "bouquet-04",
+    "title": "Нежность сада",
+    "subtitle": "Розовая гортензия и кустовые розы",
+    "price": 6760,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-04.jpg",
+    "accentColor": "#d498ac",
+    "composition": "Розовая гортензия, кустовые розы, зелёные диантусы, сантини и альстромерия",
+    "size": "Объёмный авторский"
+  },
+  {
+    "id": "bouquet-05",
+    "title": "Кремовый бархат",
+    "subtitle": "Пудровые оттенки и брассика",
+    "price": 5450,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-05.jpg",
+    "accentColor": "#db9ea8",
+    "composition": "Кремовые кустовые розы, розовая гортензия, брассика, диантусы и хризантема сантини",
+    "size": "Пышный авторский"
+  },
+  {
+    "id": "bouquet-06",
+    "title": "Лавандовый рассвет",
+    "subtitle": "Голубая гортензия и фиолетовые хризантемы",
+    "price": 3770,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-06.jpg",
+    "accentColor": "#a799cb",
+    "composition": "Голубая гортензия, фиолетовые хризантемы, ярко-розовые кустовые розы, альстромерия",
+    "size": "Средний авторский"
+  },
+  {
+    "id": "bouquet-07",
+    "title": "Ягодный пион",
+    "subtitle": "Алые садовые розы и белые хризантемы",
+    "price": 7790,
+    "section": "catalog",
+    "image": "/images/bouquets/bouquet-07.jpg",
+    "accentColor": "#c96e84",
+    "composition": "Крупные малиново-алые розы, белые хризантемы, коралловые диантусы, эустома",
+    "size": "Премиум-объём"
+  }
+]

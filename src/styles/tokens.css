@@ -1,0 +1,128 @@
+/* hallmark: v2.0.0 | brand: MATANET FLOWER | genre: editorial | direction: custom */
+/* critique: editorial floral luxury hero paired with Stride-inspired interactive arc catalog and dark 3D Telegram QR showcase */
+
+:root {
+  /* Palette tokens */
+  --bg-cream: #f6f1eb;
+  --bg-blush: #faf0ec;
+  --bg-blush-soft: #f3e4de;
+  --bg-surface: #fbf8f4;
+  --bg-card: #ffffff;
+  --bg-dark: #0b0b11;
+  --bg-dark-elevated: #14151e;
+  --bg-glass-light: rgba(255, 255, 255, 0.52);
+  --bg-glass-subtle: rgba(255, 255, 255, 0.14);
+  --bg-glass-dark: rgba(18, 19, 26, 0.84);
+
+  --ink: #1b1719;
+  --ink-soft: #544b4f;
+  --ink-muted: #7a6f74;
+  --text-light: #ffffff;
+  --text-light-muted: #a6a6b8;
+
+  --poppy: #c93b32;
+  --poppy-hover: #ad2d25;
+  --poppy-soft: rgba(201, 59, 50, 0.12);
+  --mauve: #b35a6c;
+  --mauve-hover: #9b4859;
+
+  --violet: #7c4dff;
+  --violet-light: #9370ff;
+  --violet-glow: rgba(124, 77, 255, 0.28);
+
+  --sage: #4a6b5b;
+  --sage-soft: rgba(74, 107, 91, 0.14);
+
+  --border-light: rgba(27, 23, 25, 0.1);
+  --border-strong: rgba(27, 23, 25, 0.18);
+  --border-white: rgba(255, 255, 255, 0.42);
+  --border-dark: rgba(255, 255, 255, 0.09);
+
+  /* Live arc theme color (updated dynamically per bouquet) */
+  --arc-color: #a799cb;
+  --arc-reveal: transparent;
+
+  /* Shadows */
+  --shadow-sm: 0 6px 20px rgba(27, 23, 25, 0.08);
+  --shadow-md: 0 18px 44px -14px rgba(27, 23, 25, 0.18);
+  --shadow-lg: 0 32px 68px -20px rgba(27, 23, 25, 0.28);
+  --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.5);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Unbounded', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Motion */
+  --ease-glide: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-max: 1320px;
+  --nav-height: 78px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--poppy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

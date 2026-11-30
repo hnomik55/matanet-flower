@@ -1,0 +1,20 @@
+{
+  "brandName": "MATANET",
+  "brandSub": "flower",
+  "geoLine": "Москва, Мытищи и МО — доставка 24 часа",
+  "hoursTitle": "Работаем 24 часа",
+  "hoursDesc": "Круглосуточная сборка и доставка по Москве, Мытищам и МО.",
+  "guaranteeTitle": "Гарантия свежести 48 часов",
+  "guaranteeDesc": "Отбираем каждый цветок вручную и шлём фото перед доставкой.",
+  "studios": [
+    "ул. Разведчика Абеля, 3А",
+    "ул. 2-я Институтская, 24",
+    "ул. Очаковское шоссе, 5к4"
+  ],
+  "telegramChannelUrl": "https://t.me/matanetflower",
+  "telegramChannelHandle": "@matanetflower",
+  "managerPrimaryHandle": "matanetflower_moscow2",
+  "managerPrimaryLabel": "Москва и МО",
+  "managerSecondaryHandle": "matanetflower_delivery",
+  "managerSecondaryLabel": "Мытищи"
+}
