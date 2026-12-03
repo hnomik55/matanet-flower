@@ -2906,4 +2906,14 @@
     font-size: 12px;
     padding: 0 4px;
   }
+
+  .mf-settings-popover {
+    position: fixed;
+    top: calc(var(--nav-height) + 8px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: 320px;
+    margin-left: auto;
+  }
 }
