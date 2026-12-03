@@ -1,5 +1,5 @@
-import React from 'react';
-import { Lock, ShoppingBag, Unlock } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Lock, Moon, ShoppingBag, SlidersHorizontal, Sparkles, Sun, Unlock } from 'lucide-react';
 import type { SectionId } from '../types/bouquet';
 
 interface NavbarProps {
@@ -13,6 +13,10 @@ interface NavbarProps {
   isOwner: boolean;
   onOpenOwner: () => void;
   cartIconRef: React.RefObject<HTMLButtonElement>;
+  theme: 'light' | 'dark';
+  onChangeTheme: (theme: 'light' | 'dark') => void;
+  petalsEnabled: boolean;
+  onTogglePetals: () => void;
 }
 
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
@@ -33,12 +37,37 @@ export const Navbar: React.FC<NavbarProps> = ({
   isOwner,
   onOpenOwner,
   cartIconRef,
+  theme,
+  onChangeTheme,
+  petalsEnabled,
+  onTogglePetals,
 }) => {
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsWrapRef = useRef<HTMLDivElement | null>(null);
+
   const isCatalog = activeSection === 'bouquets';
   const activeIdx = Math.max(
     0,
     NAV_ITEMS.findIndex((item) => item.id === activeSection)
   );
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (settingsWrapRef.current && !settingsWrapRef.current.contains(e.target as Node)) {
+        setSettingsOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSettingsOpen(false);
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [settingsOpen]);
 
   return (
     <header className={`mf-nav ${isCatalog ? 'mf-nav--catalog' : ''}`}>
@@ -47,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           type="button"
           className="mf-brand"
           onClick={() => onNavigate('home')}
-          aria-label="MATANET FLOWER — На главную"
+          aria-label={`${brandName} — На главную`}
         >
           <span className="mf-brand__mark" aria-hidden="true">
             <svg viewBox="0 0 36 36" fill="none" className="mf-brand__poppy">
@@ -88,6 +117,62 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         <div className="mf-nav__actions">
+          <div ref={settingsWrapRef} className="mf-settings-wrap">
+            <button
+              type="button"
+              className={`mf-chip-icon ${settingsOpen ? 'is-owner' : ''}`}
+              onClick={() => setSettingsOpen((o) => !o)}
+              title="Настройки: тема и лепестки"
+              aria-label="Открыть настройки темы и лепестков"
+              aria-expanded={settingsOpen}
+            >
+              <SlidersHorizontal size={17} />
+            </button>
+
+            {settingsOpen && (
+              <div className="mf-settings-popover" role="dialog" aria-label="Настройки сайта">
+                <div className="mf-settings-popover__title">Настройки вида</div>
+
+                <div className="mf-settings-row">
+                  <span className="mf-settings-row__label">
+                    <Sparkles size={15} />
+                    <span>Лепестки</span>
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={petalsEnabled}
+                    aria-label={petalsEnabled ? 'Выключить лепестки' : 'Включить лепестки'}
+                    className={`mf-switch ${petalsEnabled ? 'is-on' : ''}`}
+                    onClick={onTogglePetals}
+                  >
+                    <span className="mf-switch__thumb" />
+                  </button>
+                </div>
+
+                <div className="mf-settings-row__label">Тема</div>
+                <div className="mf-theme-seg" role="group" aria-label="Выбор темы">
+                  <button
+                    type="button"
+                    className={theme === 'light' ? 'is-active' : ''}
+                    onClick={() => onChangeTheme('light')}
+                  >
+                    <Sun size={14} />
+                    <span>Белая</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={theme === 'dark' ? 'is-active' : ''}
+                    onClick={() => onChangeTheme('dark')}
+                  >
+                    <Moon size={14} />
+                    <span>Чёрная</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             className={`mf-chip-icon ${isOwner ? 'is-owner' : ''}`}

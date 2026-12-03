@@ -47,7 +47,41 @@ export const App: React.FC = () => {
   const [ownerOpen, setOwnerOpen] = useState(false);
   const [initialEditId, setInitialEditId] = useState<string | null>(null);
 
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('mf_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  const [petalsEnabled, setPetalsEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('mf_petals');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
   const cartIconRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('mf_theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mf_petals', petalsEnabled ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+  }, [petalsEnabled]);
 
   const fetchBouquets = useCallback(async () => {
     try {
@@ -185,10 +219,14 @@ export const App: React.FC = () => {
           setOwnerOpen(true);
         }}
         cartIconRef={cartIconRef}
+        theme={theme}
+        onChangeTheme={setTheme}
+        petalsEnabled={petalsEnabled}
+        onTogglePetals={() => setPetalsEnabled((p) => !p)}
       />
 
       <main className="mf-main">
-        <InteractivePetalsOverlay active={activeSection !== 'telegram'} />
+        <InteractivePetalsOverlay active={petalsEnabled && activeSection !== 'telegram'} />
 
         <HeroPage
           heroBouquets={heroBouquets}

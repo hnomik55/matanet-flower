@@ -97,13 +97,13 @@
 .mf-pill-nav {
   padding: 4px;
   border-radius: var(--radius-pill);
-  background-color: rgba(251, 248, 244, 0.88);
+  background-color: var(--bg-glass-light);
   border: 1.5px solid var(--border-white);
   box-shadow: var(--shadow-sm);
 }
 
 .mf-nav--catalog .mf-pill-nav {
-  background-color: rgba(255, 255, 255, 0.34);
+  background-color: var(--bg-glass-subtle);
   border-color: var(--border-white);
 }
 
@@ -182,7 +182,7 @@
   height: 40px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-strong);
-  background-color: rgba(251, 248, 244, 0.88);
+  background-color: var(--bg-glass-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -491,7 +491,7 @@
   bottom: 16px;
   padding: 14px 18px;
   border-radius: var(--radius-md);
-  background-color: rgba(251, 248, 244, 0.9);
+  background-color: var(--bg-glass-light);
   border: 1px solid var(--border-white);
   font-size: 13.5px;
   line-height: 1.4;
@@ -831,7 +831,7 @@
   gap: 14px;
   padding: 8px 10px 8px 20px;
   border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: var(--bg-glass-light);
   border: 1px solid var(--border-white);
 }
 
@@ -2485,6 +2485,135 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+/* ---------------- Settings Popover (Theme & Petals) ---------------- */
+
+.mf-settings-wrap {
+  position: relative;
+}
+
+.mf-settings-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  width: 264px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mf-settings-popover__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mf-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mf-settings-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mf-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-strong);
+  transition: background-color 0.2s var(--ease-glide);
+  flex-shrink: 0;
+}
+
+.mf-switch.is-on {
+  background-color: var(--poppy);
+}
+
+.mf-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-light);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.22s var(--ease-glide);
+}
+
+.mf-switch.is-on .mf-switch__thumb {
+  transform: translateX(20px);
+}
+
+.mf-theme-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-light);
+}
+
+.mf-theme-seg button {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.2s var(--ease-glide), color 0.2s var(--ease-glide);
+}
+
+.mf-theme-seg button.is-active {
+  background-color: var(--bg-card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme='dark'] .mf-btn-cta {
+  background-color: var(--text-light);
+  color: var(--bg-dark);
+}
+
+:root[data-theme='dark'] .mf-arc-title {
+  color: #1b1719;
+}
+
+:root[data-theme='dark'] .mf-arc-card__price-pill {
+  background-color: rgba(24, 21, 28, 0.9);
+  color: var(--text-light);
+}
+
+:root[data-theme='dark'] .mf-arc-meta__add {
+  background-color: var(--poppy);
+  color: var(--text-light);
+}
+
+:root[data-theme='dark'] .mf-pill-nav {
+  background-color: rgba(24, 21, 28, 0.94);
 }
 
 /* Fly-to-cart thumbnail */

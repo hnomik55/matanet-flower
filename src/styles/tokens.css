@@ -67,6 +67,33 @@
   --radius-pill: 999px;
 }
 
+/* Dark theme overrides */
+:root[data-theme='dark'] {
+  --bg-cream: #100e12;
+  --bg-blush: #141117;
+  --bg-blush-soft: #1d1822;
+  --bg-surface: #18151c;
+  --bg-card: #221e27;
+  --bg-glass-light: rgba(26, 22, 31, 0.92);
+  --bg-glass-subtle: rgba(26, 22, 31, 0.65);
+
+  --ink: #f5f0eb;
+  --ink-soft: #cbc2c7;
+  --ink-muted: #988e94;
+
+  --poppy: #e04c42;
+  --poppy-hover: #f05a50;
+  --poppy-soft: rgba(224, 76, 66, 0.18);
+
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-white: rgba(255, 255, 255, 0.16);
+
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 18px 44px -14px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 32px 68px -20px rgba(0, 0, 0, 0.68);
+}
+
 *,
 *::before,
 *::after {
