@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, Check, Minus, Plus, Send, Tag, Trash2 } from 'lucide-react';
+import { ArrowUp, Minus, Plus, Send, Trash2 } from 'lucide-react';
 import type { CartItem, ShopSettings } from '../types/bouquet';
 import { formatRub } from './HeroPage';
 
@@ -12,12 +12,6 @@ interface OrderSectionProps {
 }
 
 type DeliveryZone = 'primary' | 'secondary' | 'pickup';
-
-const PROMO_CODES: Record<string, { type: 'percent' | 'fixed'; value: number; label: string }> = {
-  MATANET10: { type: 'percent', value: 10, label: 'Скидка 10% на букеты' },
-  FLOWERS500: { type: 'fixed', value: 500, label: 'Скидка 500 ₽' },
-  TG5: { type: 'percent', value: 5, label: 'Скидка 5% подписчику ТГК' },
-};
 
 export const OrderSection: React.FC<OrderSectionProps> = ({
   items,
@@ -34,10 +28,6 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
   const [deliveryTime, setDeliveryTime] = useState('');
   const [cardText, setCardText] = useState('');
 
-  const [promoInput, setPromoInput] = useState('');
-  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
-  const [promoStatus, setPromoStatus] = useState<{ ok: boolean; text: string } | null>(null);
-
   useEffect(() => {
     if (settings.studios.length > 0 && !settings.studios.includes(studio)) {
       setStudio(settings.studios[0]);
@@ -49,39 +39,13 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
     [items]
   );
 
-  const discount = useMemo(() => {
-    if (!appliedPromo || subtotal === 0) return 0;
-    const rule = PROMO_CODES[appliedPromo];
-    if (!rule) return 0;
-    if (rule.type === 'percent') return Math.round((subtotal * rule.value) / 100);
-    return Math.min(subtotal, rule.value);
-  }, [appliedPromo, subtotal]);
-
   const estimatedDelivery = useMemo(() => {
     if (subtotal === 0 || zone === 'pickup') return 0;
     if (zone === 'secondary') return subtotal >= 7000 ? 0 : 350;
     return subtotal >= 10000 ? 0 : 600;
   }, [subtotal, zone]);
 
-  const estimatedTotal = Math.max(0, subtotal - discount + estimatedDelivery);
-
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    const code = promoInput.trim().toUpperCase();
-    if (!code) {
-      setAppliedPromo(null);
-      setPromoStatus(null);
-      return;
-    }
-    const found = PROMO_CODES[code];
-    if (found) {
-      setAppliedPromo(code);
-      setPromoStatus({ ok: true, text: `${code}: ${found.label}` });
-    } else {
-      setAppliedPromo(null);
-      setPromoStatus({ ok: false, text: 'Промокод не найден — проверим вручную при заказе' });
-    }
-  };
+  const estimatedTotal = subtotal + estimatedDelivery;
 
   const managerHandle =
     zone === 'secondary' ? settings.managerSecondaryHandle : settings.managerPrimaryHandle;
@@ -108,8 +72,6 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
       customerName.trim() ? `Имя: ${customerName.trim()}` : '',
       contact.trim() ? `Контакт: ${contact.trim()}` : '',
       cardText.trim() ? `Текст открытки: ${cardText.trim()}` : '',
-      promoInput.trim() ? `Промокод: ${promoInput.trim().toUpperCase()}` : '',
-      discount > 0 ? `Скидка: −${formatRub(discount)}` : '',
       estimatedDelivery > 0
         ? `Примерная доставка: ~${formatRub(estimatedDelivery)}`
         : 'Доставка: 0 ₽',
@@ -123,12 +85,13 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
     contact,
     customerName,
     deliveryTime,
-    discount,
     estimatedDelivery,
     estimatedTotal,
     items,
     managerHandle,
-    promoInput,
+    settings.brandName,
+    settings.managerPrimaryLabel,
+    settings.managerSecondaryLabel,
     studio,
     zone,
   ]);
@@ -139,13 +102,12 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
         <div className="mf-order-head">
           <h2>Оформление заказа</h2>
           <p>
-            Укажите адрес, время и промокод — сразу рассчитаем примерную стоимость и передадим
-            готовый заказ флористу.
+            Укажите адрес, время и пожелания к открытке — сразу рассчитаем примерную стоимость и
+            передадим готовый заказ флористу.
           </p>
         </div>
 
         <div className="mf-order-grid">
-          {/* Left: Selected bouquets already in cart */}
           <div className="mf-order-card">
             <div className="mf-order-card__head">
               <h3>Выбранные букеты</h3>
@@ -211,44 +173,11 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
               </ul>
             )}
 
-            {/* Promo code */}
-            <form className="mf-promo-box" onSubmit={handleApplyPromo}>
-              <label className="mf-field">
-                <span>Промокод (если есть)</span>
-                <div className="mf-promo-row">
-                  <input
-                    type="text"
-                    className="mf-input"
-                    placeholder="Например, MATANET10"
-                    value={promoInput}
-                    onChange={(e) => setPromoInput(e.target.value)}
-                  />
-                  <button type="submit" className="mf-btn-secondary mf-promo-btn">
-                    <Tag size={15} />
-                    <span>Применить</span>
-                  </button>
-                </div>
-              </label>
-              {promoStatus && (
-                <p className={promoStatus.ok ? 'mf-form-success' : 'mf-form-note'}>
-                  {promoStatus.ok && <Check size={14} />}
-                  <span>{promoStatus.text}</span>
-                </p>
-              )}
-            </form>
-
-            {/* Price summary */}
             <div className="mf-order-summary">
               <div className="mf-order-summary__row">
                 <span>Букеты</span>
                 <strong>{formatRub(subtotal)}</strong>
               </div>
-              {discount > 0 && (
-                <div className="mf-order-summary__row is-discount">
-                  <span>Скидка ({appliedPromo})</span>
-                  <strong>−{formatRub(discount)}</strong>
-                </div>
-              )}
               <div className="mf-order-summary__row">
                 <span>Примерная доставка</span>
                 <strong>
@@ -262,7 +191,6 @@ export const OrderSection: React.FC<OrderSectionProps> = ({
             </div>
           </div>
 
-          {/* Right: Delivery details */}
           <div className="mf-order-card">
             <div className="mf-order-card__head">
               <h3>Доставка и контакты</h3>
